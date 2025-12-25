@@ -1,0 +1,254 @@
+<html>
+  <head>
+    <title>SoftcapphyjasQuizee.com</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        font-family: "poppins", sans-serif;
+        box-sizing: border-box;
+      }
+      body {
+        background: #001e4d;
+      }
+      .app {
+        background: #fff;
+        width: 70%;
+        max_width: 100px;
+        margin: 100px auto 0;
+        border-radius: 10px;
+        padding: 30px;
+      }
+      .app h1 {
+        font-size: 25px;
+        color: #001e4d;
+        font-weight: 600;
+        border-bottom: 1px solid #333;
+        padding-bottom: 30px;
+      }
+      .quiz {
+        padding: 20px 0;
+      }
+      .quiz h2 {
+        font-size: 18px;
+        color: #001e4d;
+        font-weight: 600;
+      }
+      .btn {
+        background: #fff;
+        color: #222;
+        font-weight: 600;
+        width: 100%;
+        border: 1px solid #222;
+        padding: 10px;
+        margin: 10px 0;
+        text-align: left;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn:hover:not([disabled]) {
+        background: #222;
+        color: #fff;
+      }
+      .btn:disabled {
+        cursor: no-drop;
+      }
+      #next-btn {
+        background: #001e4d;
+        color: #fff;
+        font-weight: 600;
+        width: 150px;
+        border: 0;
+        padding: 10px;
+        margin: 20px auto 0;
+        border-radius: 4px;
+        cursor: pointer;
+        display: none;
+      }
+      .Correct {
+        background: #9aeabc;
+      }
+      .Incorrect {
+        background: #ff9393;
+      }
+      .footerBottom {
+        color: #fff;
+        margin: 0px auto 0;
+        padding: 100px;
+        text-align: center;
+      }
+      .designer {
+        opacity: 0.9;
+        letter-spacing: 1px;
+        font-weight: 800;
+        margin: 0px 5px;
+      }
+      .headerFont {
+        color: #fff;
+        margin: 0px auto 0;
+        padding: 50px;
+        text-align: center;
+      }
+      .captions {
+        opacity: 1;
+        letter-spacing: 1px;
+        font-weight: 800;
+        font-size: 100px;
+        margin: 0px 3px;
+        width: calc(100% mod 5);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="headerFont">
+        <p><span class="captions">Softcapphyjas Pvt.Ltd.</span></p>
+      </div>
+    </header>
+    <div class="app">
+      <h1>Unit Test 1</h1>
+      <div class="quiz">
+        <h2 id="question">Question Goes here</h2>
+        <div id="answer-buttons">
+          <button class="btn">Ans 1</button> <button class="btn">Ans 2</button>
+          <button class="btn">Ans 3</button> <button class="btn">Ans 4</button>
+        </div>
+        <button id="next-btn">Next</button>
+      </div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "What is a Current Electrisity Unit ?",
+          answers: [
+            { text: "ohm", correct: false },
+            { text: "A", correct: true },
+            { text: "I", correct: false },
+            { text: "mho", correct: false },
+          ],
+        },
+        {
+          question: "What is a Registance Unit ?",
+          answers: [
+            { text: "ohm", correct: true },
+            { text: "A", correct: false },
+            { text: "I", correct: false },
+            { text: "mho", correct: false },
+          ],
+        },
+        {
+          question: "What is a sign of current Electrisity ?",
+          answers: [
+            { text: "ohm", correct: false },
+            { text: "A", correct: false },
+            { text: "I", correct: true },
+            { text: "mho", correct: false },
+          ],
+        },
+        {
+          question: "What is a Registivity Unit ?",
+          answers: [
+            { text: "ohm", correct: false },
+            { text: "A", correct: false },
+            { text: "I", correct: false },
+            { text: "ohm*m", correct: true },
+          ],
+        },
+      ];
+
+      const questionElement = document.getElementById("question");
+      const answerButtons = document.getElementById("answer-buttons");
+      const nextButton = document.getElementById("next-btn");
+
+      let currentQuestionIndex = 0;
+      let score = 0;
+
+      function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        nextButton.innerHTML = "Next";
+        showQuestion();
+      }
+
+      function showQuestion() {
+        resetState();
+        let currentQuestion = questions[currentQuestionIndex];
+        let questionNo = currentQuestionIndex + 1;
+        questionElement.innerHTML =
+          questionNo + ". " + currentQuestion.question;
+
+        currentQuestion.answers.forEach((answer) => {
+          const button = document.createElement("button");
+          button.innerHTML = answer.text;
+          button.classList.add("btn");
+          answerButtons.appendChild(button);
+
+          if (answer.correct) {
+            button.dataset.correct = answer.correct;
+          }
+          button.addEventListener("click", selectAnswer);
+        });
+      }
+
+      function resetState() {
+        nextButton.style.display = "none";
+        while (answerButtons.firstChild) {
+          answerButtons.removeChild(answerButtons.firstChild);
+        }
+      }
+
+      function selectAnswer(e) {
+        const selectedBtn = e.target;
+        const isCorrect = selectedBtn.dataset.correct === "true";
+        if (isCorrect) {
+          selectedBtn.classList.add("Correct");
+          score++;
+        } else {
+          selectedBtn.classList.add("Incorrect");
+        }
+        Array.from(answerButtons.children).forEach((button) => {
+          if (button.dataset.correct === "true") {
+            button.classList.add("Correct");
+          }
+          button.disabled = true;
+        });
+        nextButton.style.display = "block";
+      }
+
+      function showScore() {
+        resetState();
+        questionElement.innerHTML = `You Score ${score} Out Of ${questions.length} !`;
+        nextButton.innerHTML = "New Candidate Login";
+        nextButton.style.display = "block";
+      }
+
+      function handleNextButton() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          showQuestion();
+        } else {
+          showScore();
+        }
+      }
+
+      nextButton.addEventListener("click", () => {
+        if (currentQuestionIndex < questions.length) {
+          handleNextButton();
+        } else {
+          startQuiz();
+        }
+      });
+
+      startQuiz();
+    </script>
+    <footer>
+      <div class="footerBottom">
+        <p>
+          Copyrigth©2024; Desingned By
+          <span class="designer">Softcapphyjas Pvt. Ltd.</span>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

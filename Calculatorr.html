@@ -1,0 +1,180 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator.org</title>
+    <link rel="stylesheet" type="text/css" href="calculate.css" />
+    <style>
+      @import url("https //fonts.googleapis.com/css2? family=poppins:300,400,500,600,700,800,900&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "poppins", sans-serif;
+      }
+      :root {
+        --primary-color: linear-gradient(
+          to bottom right,
+          #2d4ac2,
+          #1c91e6,
+          #5e8de6
+        );
+      }
+      /* --- Default styles for mobile devices (no media query needed for this) --- */
+      .container {
+        padding: 10px;
+      }
+      .column {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      /* --- Styles for tablets (screen width from 768px and up) --- */
+      @media screen and (min-width: 768px) {
+        .column {
+          width: 50%;
+          float: left; /* This creates a two-column layout */
+          padding: 10px;
+        }
+      }
+
+      /* --- Styles for laptops and desktops (screen width from 1024px and up) --- */
+      @media screen and (min-width: 1024px) {
+        .column {
+          width: 33.33%; /* This creates a three-column layout */
+        }
+      }
+      body {
+        display: justify;
+        margin-left: 50;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: var(--primary-color);
+      }
+      .headerFont {
+        position: relative;
+      }
+      .calculator {
+        position: absolute;
+        display: grid;
+        align-items: center;
+        padding: auto;
+        left: 45%;
+      }
+      .calculator .value {
+        grid-column: span 4;
+        height: 100px;
+        text-align: right;
+        border: none;
+        outline: none;
+        padding: 10px;
+        font-size: 18px;
+        border-radius: 20px;
+      }
+      /* button type example like this */
+      .calculator span {
+        display: grid;
+        width: 60px;
+        height: 60px;
+        color: #fff;
+        border: #000;
+        background: #0c2835;
+        place-items: center;
+        border: 1px solid rgba(0, 0, 0, 1);
+        border-radius: 20px;
+      }
+      .calculator span:active {
+        border: rgba(0, 0, 0, 1);
+        background: #c4c4c4;
+        color: #111;
+      }
+      .calculator span.clear {
+        grid-column: span 2;
+        width: 120px;
+        /*background: #a40700;*/
+      }
+      .calculator span.plus {
+        grid-row: span 2;
+        height: 120px;
+      }
+      .calculator span.equal {
+        background: #40b6ff;
+      }
+      .footerBottom {
+        color: #252627;
+        margin: 0px auto 0;
+        padding-top: 500px;
+        text-align: center;
+      }
+      .designer {
+        opacity: 0.9;
+        letter-spacing: 1px;
+        font-weight: 800;
+        margin: 0px 5px;
+      }
+
+      .headerFont {
+        color: transparent;
+        margin: 0px auto 0;
+        padding: 20px;
+        text-align: center;
+        background: #000;
+        background-clip: text;
+        -webkit-background-clip: text;
+      }
+      .captions {
+        opacity: 1;
+        letter-spacing: 1px;
+        font-weight: 800;
+        font-size: 100px;
+        margin: 0px 3px;
+        width: calc(100% mod 5);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="headerFont">
+        <p><span class="captions">Softcapphyjas Pvt.Ltd.</span></p>
+      </div>
+    </header>
+    <form class="calculator" name="calc">
+      <input class="value" type="text" name="text" readonly="" />
+      <span class="num clear" onclick="document.calc.text.value =''"
+        ><font color="#ff001f">C</font></span
+      >
+
+      <span class="num" onclick="document.calc.text.value +='/'">÷</span>
+      <span class="num" onclick="document.calc.text.value +='*'">×</span>
+      <span class="num" onclick="document.calc.text.value +='7'">7</span>
+      <span class="num" onclick="document.calc.text.value +='8'">8</span>
+      <span class="num" onclick="document.calc.text.value +='9'">9</span>
+      <span class="num" onclick="document.calc.text.value +='-'">-</span>
+      <span class="num" onclick="document.calc.text.value +='4'">4</span>
+      <span class="num" onclick="document.calc.text.value +='5'">5</span>
+      <span class="num" onclick="document.calc.text.value +='6'">6</span>
+      <span class="num plus" onclick="document.calc.text.value +='+'">+</span>
+      <span class="num" onclick="document.calc.text.value +='1'">1</span>
+      <span class="num" onclick="document.calc.text.value +='2'">2</span>
+      <span class="num" onclick="document.calc.text.value +='3'">3</span>
+      <span class="num" onclick="document.calc.text.value +='0'">0</span>
+      <span class="num" onclick="document.calc.text.value +='00'">00</span>
+      <span class="num" onclick="document.calc.text.value +='.'">.</span>
+      <span
+        class="num equal"
+        onclick="document.calc.text.value = eval(calc.text.value)"
+        >=</span
+      >
+    </form>
+    <footer>
+      <div class="footerBottom">
+        <p>
+          Copyrigth &#169; 2024; Desingned By<span class="designer"
+            >Softcapphyjas Pvt. Ltd. &#174;</span
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
